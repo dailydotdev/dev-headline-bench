@@ -12,7 +12,7 @@ No human votes and no AI judges. The answer key is what millions of developers a
 
 ## The short answer
 
-The best model, Google's Gemini 4 Carbon, picks the developer favorite 72% of the time. With more thinking time, Gemini 4 Argon reaches 74%. A simple rule ("the shorter title wins") gets 61%. So AI can read developers better than a rule of thumb, but it still gets about 1 pair in 4 wrong, even when one title got twice the clicks.
+The best model, Google's Gemini 4 Carbon, picks the higher-CTR headline 72% of the time. With more thinking time, Gemini 4 Argon reaches 74%. A simple rule ("the shorter title wins") gets 61%. So AI can read developers better than a rule of thumb, but it still gets about 1 pair in 4 wrong, even when one title got twice the clicks.
 
 ## What we found
 

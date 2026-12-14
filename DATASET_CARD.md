@@ -71,7 +71,7 @@ CC BY 4.0. Titles belong to their publishers.
 
 ```
 @misc{devheadlinebench2026,
-  title  = {Dev Headline Bench: can AI tell which headline developers will click?},
+  title  = {Dev Headline Bench: which AI is best at developer copywriting?},
   author = {daily.dev},
   year   = {2026},
   url    = {https://huggingface.co/datasets/dailydotdev/dev-headline-bench}
