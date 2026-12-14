@@ -112,6 +112,21 @@ python3 -m bench.predict --blind data/pairs.csv --provider openrouter --model <m
 python3 -m bench.score --key data/pairs.csv --pred mine=preds/mine-run1.csv --baselines
 ```
 
+## Submit your results
+
+Tested a model, prompt, skill or agent setup we didn't? Send it in and we'll add it to the community table below.
+
+1. **Run it on all 600 pairs, 3 times.** Use `data/pairs.csv` as given. Show the model the two titles only (no sources, links or web search), one pair per request unless your setup is an agent and you say so. Keep `prompts/predict-v1.md` or include your own prompt in the PR.
+2. **Save each run** as `submissions/<your-name>/<setup>-run1.csv` (and `-run2`, `-run3`), with the columns `pair_id,pred` and `pred` set to `A` or `B`. Leave a pair blank if the model gave no answer; blanks count as wrong.
+3. **Score it** with `python3 -m bench.score --key data/pairs.csv --pred mine=submissions/<your-name>/<setup>-run1.csv` for each run, and paste the accuracy into the PR.
+4. **Open a pull request** and fill in the template: model and version, provider, reasoning or temperature settings, the prompt, and the model's training cutoff.
+
+We re-score every submission from its files before adding it. Two rules keep the board honest: don't train or tune on the winners in `data/pairs.csv`, and say so if your model's training data could include these articles (published July to November 2026).
+
+### Community results
+
+None yet. Be the first.
+
 ## What we don't publish
 
 The exact click-through rates and anything about individual readers. The pairs file says which title won and whether the gap was 2-3x or bigger, not the numbers behind it. From the hidden ad set we publish only the scores: never the ads, the advertisers or their numbers.
