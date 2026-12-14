@@ -9,7 +9,7 @@ oversell markers, and how many of the author's specifics survive.
 
 Not here, by design: the feed's own limited-reach scores (AI-written, promotional, oversold
 title) and the clickbait / title-content alignment scores come from daily.dev's content quality
-models. Smith or the content team scores the outputs and returns a CSV with
+models. daily.dev scores the outputs internally and returns a CSV with
 run_id,ai_written,promotional,oversold_title,clickbait,alignment; `merge_feed_scores` joins it.
 An AI-written score over 0.75 means the feed would cut the post from the main feed.
 """
