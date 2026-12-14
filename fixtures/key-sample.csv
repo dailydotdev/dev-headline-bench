@@ -1,0 +1,5 @@
+pair_id,tag,week,a_id,a_title,a_source,b_id,b_title,b_source,winner,ratio,series,senior_winner,junior_winner,europe_winner,asia_winner
+1,rust,2026-W30,p1,7 Rust crates I use every day,Example Blog,p2,Is Rust worth learning in 2026? A long look,Other Blog,A,2.4,0,A,A,,
+2,rust,2026-W30,p1,7 Rust crates I use every day,Example Blog,p3,Rust Weekly 612,Rust Weekly,B,1.7,1,,,B,B
+3,react,2026-W31,p4,React Compiler: what changed and why it matters to you,Docs Site,p5,We cut our bundle by 40%,Team Blog,B,3.1,0,B,B,B,A
+4,react,2026-W31,p4,React Compiler: what changed and why it matters to you,Docs Site,p6,Hooks are fine,Indie Dev,B,2.0,0,,,,
