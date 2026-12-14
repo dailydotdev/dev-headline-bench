@@ -14,15 +14,18 @@ No human votes and no AI judges. The answer key is what millions of developers a
 
 The best model, Google's Gemini 4 Carbon, picks the higher-CTR headline 72% of the time. With more thinking time, Gemini 4 Argon reaches 74%. A simple rule ("the shorter title wins") gets 61%. So AI can read developers better than a rule of thumb, but it still gets about 1 pair in 4 wrong, even when one title got twice the clicks.
 
+Gemini 4 Carbon also comes first on a hidden set of 226 real daily.dev ads (78.5%, see [Hidden ad set](#hidden-ad-set)).
+
 ## What we found
 
 1. **Google leads.** Gemini 4 Carbon (71.9%) and Gemini 4 Argon (70.7%) top the default run, ahead of GPT-6.2 Sol (70.1%) and GPT-6.3 Astra (69.8%).
-2. **Bigger isn't better.** Claude Opus 5.5 (63.6%) scores below Claude Haiku 5.5 (65.2%), and GPT-6.2 Sol edges the newer GPT-6.3 Astra.
-3. **Thinking harder helps some models and not others.** At high reasoning effort, Gemini 4 Argon rises to 73.8% (the best result in the test), Claude Fable 5.2 to 71.2% and Claude Opus 5.5 to 66.5%. GPT-6.3 Astra drops slightly (68.5%) and Claude Sonnet 5.5 stays flat.
-4. **Popular marketing skills don't help.** We loaded the most-installed copywriting skill ([coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills)) and another popular one ([kostja94/marketing-skills](https://github.com/kostja94/marketing-skills)) into Claude Opus 5.5. It scored 69.3% and 68.7% with them, against 69.8% without.
-5. **Every model shares the same blind spot.** On 51 of the 600 pairs, every model run that answered (15 models, 3 runs each) picked the loser. In 41 of those 51, the winner was the shorter, plainer title: a release note or tool news ("Janet 1.42.0", "Announcing OpenBao v2.7!", "Self-Host Weekly") beating a story or opinion title ("How GitHub Used AI to Port Copilot From TypeScript to Rust in Record Time"). AI overrates the story. Developers click news about the tools they use.
-6. **Asking more models doesn't fix it.** A majority vote of all 15 models scores 69%, below the best single model, because they make the same mistakes.
-7. **Developers everywhere click the same things.** When both articles had enough readers in Europe and in Asia, the two regions picked a different winner on 3 of 422 pairs.
+2. **The same models lead on real ads.** On a hidden set of 226 pairs of real daily.dev in-feed ads, Gemini 4 Carbon came first again (78.5%), ahead of Claude Fable 5.2 (77.0%) and Gemini 4 Argon (76.8%). "The shorter ad wins" got 59.3%.
+3. **Bigger isn't better.** Claude Opus 5.5 (63.6%) scores below Claude Haiku 5.5 (65.2%), and GPT-6.2 Sol edges the newer GPT-6.3 Astra.
+4. **Thinking harder helps some models and not others.** At high reasoning effort, Gemini 4 Argon rises to 73.8% (the best result in the test), Claude Fable 5.2 to 71.2% and Claude Opus 5.5 to 66.5%. GPT-6.3 Astra drops slightly (68.5%) and Claude Sonnet 5.5 stays flat.
+5. **Popular marketing skills don't help.** We loaded the most-installed copywriting skill ([coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills)) and another popular one ([kostja94/marketing-skills](https://github.com/kostja94/marketing-skills)) into Claude Opus 5.5. It scored 69.3% and 68.7% with them, against 69.8% without.
+6. **Every model shares the same blind spot.** On 51 of the 600 pairs, every model run that answered (15 models, 3 runs each) picked the loser. In 41 of those 51, the winner was the shorter, plainer title: a release note or tool news ("Janet 1.42.0", "Announcing OpenBao v2.7!", "Self-Host Weekly") beating a story or opinion title ("How GitHub Used AI to Port Copilot From TypeScript to Rust in Record Time"). AI overrates the story. Developers click news about the tools they use.
+7. **Asking more models doesn't fix it.** A majority vote of all 15 models scores 69%, below the best single model, because they make the same mistakes. On the ads, the vote (77.4%) also lands below the best model (78.5%).
+8. **Developers everywhere click the same things.** When both articles had enough readers in Europe and in Asia, the two regions picked a different winner on 3 of 422 pairs.
 
 ## Leaderboard
 
@@ -54,6 +57,34 @@ Titles only, one pair per request, reasoning effort "low", 3 runs per model. "Co
 
 Full tables with every interval: [`leaderboard.md`](leaderboard.md).
 
+## Hidden ad set
+
+We also gave every model 226 pairs of in-feed ads that ran on daily.dev: two versions of the same ad from the same campaign and the same days, with brand names masked as [BRAND]. The question was the same: which one did developers click more? The prompt is [`prompts/predict-ads-v1.md`](prompts/predict-ads-v1.md). The ads, the advertisers and their numbers stay private, so this set is not in the dataset; only the scores below are published. Each model ran twice at reasoning effort "low"; a missing answer counts as wrong.
+
+| # | Model | Lab | Accuracy (mean of 2 runs) | Runs agree |
+|---|---|---|---:|---:|
+| 1 | Gemini 4 Carbon | Google | 78.5% | 94% |
+| 2 | Claude Fable 5.2 | Anthropic | 77.0% | 91% |
+| 3 | Gemini 4 Argon | Google | 76.8% | 90% |
+| 4 | Gemini 4 Hydrogen | Google | 74.6% | 93% |
+| 5 | GPT-6.3 Astra | OpenAI | 74.3% | 96% |
+| 6 | GPT-6.2 Sol | OpenAI | 73.7% | 92% |
+| 7 | Grok 4.7 | xAI | 71.2% | 89% |
+| 8 | Claude Opus 5.5 | Anthropic | 70.4% | 88% |
+| 9 | DeepSeek V4.1 Flash | DeepSeek | 70.1% | 88% |
+| 10 | Kimi K3.1 Pro | Moonshot AI | 69.7% | 85% |
+| 11 | Qwen4 Max | Alibaba | 68.6% | 92% |
+| 12 | GLM-5.4 | Z.ai | 67.0% | 77% |
+| 13 | Claude Haiku 5.5 | Anthropic | 65.5% | 83% |
+| 14 | GPT-6 Luna | OpenAI | 65.3% | 85% |
+| 15 | Claude Sonnet 5.5 | Anthropic | 63.1% | 96% |
+| - | Shorter ad wins (rule) |  | 59.3% |  |
+
+- Gemini 4 Carbon's 95% interval is 72.0% to 84.6% (bootstrap over the 67 campaigns, since ads from one campaign are related). The top six overlap.
+- A majority vote of all 30 model runs scores 77.4%.
+- Every model run picked the losing ad on only 4 of the 226 pairs; all 30 runs were right on 50.
+- Four of the top five models do a little better when the click gap is bigger: on the half of pairs with the larger gap the top five score 74% to 80%, on the other half 70% to 77%.
+
 ## How the test works
 
 - **The pairs.** Articles published on daily.dev between July and November 2026 that at least 5,000 developers saw in their feed. Two articles form a pair when they share a primary tag and an ISO week, and one got at least 2x the other's click-through rate. 600 pairs were drawn at random from those that qualify.
@@ -83,7 +114,7 @@ python3 -m bench.score --key data/pairs.csv --pred mine=preds/mine-run1.csv --ba
 
 ## What we don't publish
 
-The exact click-through rates, anything about individual readers, and any ad data. The pairs file says which title won and whether the gap was 2-3x or bigger, not the numbers behind it.
+The exact click-through rates and anything about individual readers. The pairs file says which title won and whether the gap was 2-3x or bigger, not the numbers behind it. From the hidden ad set we publish only the scores: never the ads, the advertisers or their numbers.
 
 ## License
 

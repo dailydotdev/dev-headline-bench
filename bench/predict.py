@@ -45,11 +45,11 @@ def describe(pair, side, level):
     return "\n".join(lines)
 
 
-def build_prompt(pair, level):
+def build_prompt(pair, level, prompt=None):
     if level not in LEVELS:
         raise ValueError(f"unknown level {level}")
     articles = "\n\n".join(describe(pair, s, level) for s in ("A", "B"))
-    return PROMPT.replace("{articles}", articles)
+    return (prompt or PROMPT).replace("{articles}", articles)
 
 
 def images(pair, level):
@@ -139,15 +139,17 @@ def main(argv=None):
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--effort", default="low", help="openrouter reasoning effort: none, minimal, low, medium, high")
     ap.add_argument("--limit", type=int, default=0, help="only the first N pairs (for pricing a test batch)")
+    ap.add_argument("--prompt", default="", help="prompt file with an {articles} slot (default prompts/predict-v1.md)")
     a = ap.parse_args(argv)
 
     pairs = load_pairs(a.blind)
+    prompt = Path(a.prompt).read_text(encoding="utf-8") if a.prompt else None
     if a.limit:
         pairs = pairs[:a.limit]
     if a.provider == "export":
         with open(a.out, "w", encoding="utf-8") as f:
             for p in pairs:
-                f.write(json.dumps({"pair_id": p.pair_id, "prompt": build_prompt(p, a.level),
+                f.write(json.dumps({"pair_id": p.pair_id, "prompt": build_prompt(p, a.level, prompt),
                                     "images": dict(images(p, a.level))}) + "\n")
         print(f"wrote {len(pairs)} prompts to {a.out}")
         return
@@ -158,7 +160,7 @@ def main(argv=None):
 
     def one(p):
         try:
-            return p.pair_id, parse_answer(ask(a.model, build_prompt(p, a.level), images(p, a.level)))
+            return p.pair_id, parse_answer(ask(a.model, build_prompt(p, a.level, prompt), images(p, a.level)))
         except Exception as e:  # keep going; the pair is reported as missing
             print(f"{p.pair_id}: {e}", file=sys.stderr)
             return p.pair_id, ""
