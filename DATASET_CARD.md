@@ -14,6 +14,9 @@ tags:
 - developers
 - marketing
 - llm-evaluation
+- copywriting
+- ad-copy
+- ctr-prediction
 configs:
 - config_name: pairs
   data_files: data/pairs.csv
@@ -22,7 +25,7 @@ configs:
 
 # Dev Headline Bench
 
-**Can AI tell which headline developers will click? 600 real headline pairs from the daily.dev feed, each with a winner that got at least twice the clicks, and the answers of 15 models from 8 labs.**
+**An AI copywriting benchmark for developer audiences: 600 real headline pairs from the daily.dev feed, each with a winner that had at least twice the click-through rate (CTR), and the answers of 15 models from 8 labs.**
 
 Each row is two articles that ran in the [daily.dev](https://daily.dev) feed on the same topic in the same week, shown to thousands of developers each. One got at least 2x the other's click-through rate, adjusted for where in the feed it appeared. The task: given only the two titles, pick the one developers clicked more. A coin flip gets 50%.
 

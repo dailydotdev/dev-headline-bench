@@ -1,6 +1,6 @@
 # Dev Headline Bench
 
-**Can AI tell which headline developers will click? We tested 15 models from 8 labs on 600 real headline pairs to find out.**
+**Which AI is best at developer copywriting? We tested 15 models from 8 labs on 600 real headline pairs from daily.dev: can each one pick the headline with the higher click-through rate (CTR)?**
 
 | 600 | 15 | 8 | 72% |
 |---|---|---|---|
